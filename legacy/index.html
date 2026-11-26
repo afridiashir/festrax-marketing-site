@@ -1,0 +1,848 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Festrax · Marquee and wedding hall management</title>
+  <meta name="description" content="Festrax is the management system for marquees and wedding halls: bookings, calendar, advances and payments, catering, staff, invoices and records, all in one place.">
+  <meta name="theme-color" content="#7A1F3D">
+  <link rel="icon" href="assets/festrax-mark.svg" type="image/svg+xml">
+
+  <meta property="og:title" content="Festrax · Smart Marquee Management">
+  <meta property="og:description" content="Bookings, payments and records for your marquee or wedding hall, all in one place.">
+  <meta property="og:type" content="website">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Poppins:wght@500;600;700&family=Noto+Nastaliq+Urdu:wght@400;600&family=Great+Vibes&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/styles.css">
+
+  <!-- Apply saved theme before paint to avoid a flash -->
+  <script>
+    try { var t = localStorage.getItem("festrax-theme"); if (t) document.documentElement.setAttribute("data-theme", t); } catch (e) {}
+  </script>
+</head>
+<body>
+
+<!-- Icon sprite (Lucide, 1.75px stroke) -->
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <symbol id="i-calendar" viewBox="0 0 24 24"><rect width="18" height="18" x="3" y="4" rx="2"/><path d="M16 2v4M8 2v4M3 10h18"/></symbol>
+    <symbol id="i-wallet" viewBox="0 0 24 24"><path d="M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1"/><path d="M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4"/></symbol>
+    <symbol id="i-utensils" viewBox="0 0 24 24"><path d="M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2"/><path d="M7 2v20"/><path d="M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7"/></symbol>
+    <symbol id="i-users" viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/></symbol>
+    <symbol id="i-file" viewBox="0 0 24 24"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z"/><path d="M14 2v4a2 2 0 0 0 2 2h4M10 9H8M16 13H8M16 17H8"/></symbol>
+    <symbol id="i-chart" viewBox="0 0 24 24"><path d="M3 3v18h18"/><path d="M18 17V9M13 17V5M8 17v-3"/></symbol>
+    <symbol id="i-message" viewBox="0 0 24 24"><path d="M7.9 20A9 9 0 1 0 4 16.1L2 22Z"/></symbol>
+    <symbol id="i-shield" viewBox="0 0 24 24"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z"/><path d="m9 12 2 2 4-4"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="M20 6 9 17l-5-5"/></symbol>
+    <symbol id="i-menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16"/></symbol>
+    <symbol id="i-x" viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></symbol>
+    <symbol id="i-sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></symbol>
+    <symbol id="i-moon" viewBox="0 0 24 24"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></symbol>
+    <symbol id="i-chevron" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+    <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20M2 12h20"/></symbol>
+    <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></symbol>
+    <symbol id="i-download" viewBox="0 0 24 24"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><path d="m7 10 5 5 5-5M12 15V3"/></symbol>
+    <symbol id="i-arrow" viewBox="0 0 24 24"><path d="M5 12h14M12 5l7 7-7 7"/></symbol>
+    <symbol id="i-history" viewBox="0 0 24 24"><path d="M3 12a9 9 0 1 0 9-9 9.75 9.75 0 0 0-6.74 2.74L3 8"/><path d="M3 3v5h5M12 7v5l4 2"/></symbol>
+    <symbol id="i-lock" viewBox="0 0 24 24"><rect width="18" height="11" x="3" y="11" rx="2"/><path d="M7 11V7a5 5 0 0 1 10 0v4"/></symbol>
+    <symbol id="i-building" viewBox="0 0 24 24"><rect width="16" height="20" x="4" y="2" rx="2"/><path d="M9 22v-4h6v4M8 6h.01M16 6h.01M12 6h.01M12 10h.01M12 14h.01M16 10h.01M16 14h.01M8 10h.01M8 14h.01"/></symbol>
+    <symbol id="i-bell" viewBox="0 0 24 24"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9"/><path d="M10.3 21a1.94 1.94 0 0 0 3.4 0"/></symbol>
+    <symbol id="i-phone" viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07 19.5 19.5 0 0 1-6-6 19.79 19.79 0 0 1-3.07-8.67A2 2 0 0 1 4.11 2h3a2 2 0 0 1 2 1.72c.13.96.36 1.9.7 2.81a2 2 0 0 1-.45 2.11L8.09 9.91a16 16 0 0 0 6 6l1.27-1.27a2 2 0 0 1 2.11-.45c.91.34 1.85.57 2.81.7A2 2 0 0 1 22 16.92z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect width="20" height="16" x="2" y="4" rx="2"/><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></symbol>
+    <symbol id="i-spark" viewBox="0 0 24 24"><path fill="currentColor" stroke="none" d="M12 2c.6 6 4 9.4 10 10-6 .6-9.4 4-10 10-.6-6-4-9.4-10-10 6-.6 9.4-4 10-10Z"/></symbol>
+
+    <!-- Floral garland pieces -->
+    <g id="fl-leaf"><path d="M0 0 C10 -11 28 -12 42 0 C28 12 10 11 0 0Z" fill="currentColor"/><path d="M3 0 H36" stroke="#FFFFFF" stroke-opacity=".35" stroke-width="1.2"/></g>
+    <g id="fl-rose">
+      <circle r="26" fill="currentColor"/>
+      <circle cx="-4" cy="-3" r="20" fill="#FFFFFF" fill-opacity=".22"/>
+      <path d="M-20 4 C-16 20 16 20 20 4" stroke="#7A1F3D" stroke-opacity=".18" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+      <path d="M-22 -4 C-18 -18 4 -24 18 -14" stroke="#7A1F3D" stroke-opacity=".14" stroke-width="2" fill="none" stroke-linecap="round"/>
+      <path d="M-9 -1 C-9 -12 11 -12 11 -1 C11 8 -3 9 -5 2 C-6 -4 4 -6 4 -1" stroke="#7A1F3D" stroke-opacity=".3" stroke-width="2" fill="none" stroke-linecap="round"/>
+    </g>
+    <g id="fl-bloom">
+      <g fill="currentColor">
+        <ellipse cy="-13" rx="8" ry="13"/><ellipse cy="-13" rx="8" ry="13" transform="rotate(60)"/><ellipse cy="-13" rx="8" ry="13" transform="rotate(120)"/>
+        <ellipse cy="-13" rx="8" ry="13" transform="rotate(180)"/><ellipse cy="-13" rx="8" ry="13" transform="rotate(240)"/><ellipse cy="-13" rx="8" ry="13" transform="rotate(300)"/>
+      </g>
+      <circle r="6.5" fill="#9A5B00" fill-opacity=".75"/>
+      <circle cx="-2" cy="-2" r="2" fill="#FFFFFF" fill-opacity=".6"/>
+    </g>
+    <g id="ornament">
+      <path d="M4 10 H58 M102 10 H156" stroke="currentColor" stroke-width="1.2" stroke-linecap="round" opacity=".55"/>
+      <circle cx="64" cy="10" r="2" fill="currentColor"/><circle cx="96" cy="10" r="2" fill="currentColor"/>
+      <path d="M80 1 Q81 9 89 10 Q81 11 80 19 Q79 11 71 10 Q79 9 80 1 Z" fill="currentColor"/>
+    </g>
+<g id="mandala" fill="none" stroke="currentColor" stroke-width="1.2"><circle r="200" stroke-dasharray="2 7" stroke-linecap="round"/><circle r="186"/><circle r="120" stroke-dasharray="1 6" stroke-linecap="round"/><circle r="72"/><path transform="rotate(0)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(11.25)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(22.5)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(33.75)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(45)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(56.25)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(67.5)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(78.75)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(90)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(101.25)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(112.5)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(123.75)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(135)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(146.25)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(157.5)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(168.75)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(180)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(191.25)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(202.5)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(213.75)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(225)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(236.25)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(247.5)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(258.75)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(270)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(281.25)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(292.5)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(303.75)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(315)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(326.25)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(337.5)" d="M0 -184 C 22 -160 22 -134 0 -122 C -22 -134 -22 -160 0 -184Z"/><circle transform="rotate(348.75)" cy="-170" r="2.6" fill="currentColor" stroke="none"/><path transform="rotate(15)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(45)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(75)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(105)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(135)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(165)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(195)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(225)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(255)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(285)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(315)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(345)" d="M0 -118 C 14 -102 14 -86 0 -76 C -14 -86 -14 -102 0 -118Z"/><path transform="rotate(0)" d="M0 -70 Q 10 -40 0 -26 Q -10 -40 0 -70Z"/><path transform="rotate(45)" d="M0 -70 Q 10 -40 0 -26 Q -10 -40 0 -70Z"/><path transform="rotate(90)" d="M0 -70 Q 10 -40 0 -26 Q -10 -40 0 -70Z"/><path transform="rotate(135)" d="M0 -70 Q 10 -40 0 -26 Q -10 -40 0 -70Z"/><path transform="rotate(180)" d="M0 -70 Q 10 -40 0 -26 Q -10 -40 0 -70Z"/><path transform="rotate(225)" d="M0 -70 Q 10 -40 0 -26 Q -10 -40 0 -70Z"/><path transform="rotate(270)" d="M0 -70 Q 10 -40 0 -26 Q -10 -40 0 -70Z"/><path transform="rotate(315)" d="M0 -70 Q 10 -40 0 -26 Q -10 -40 0 -70Z"/></g>
+    <g id="floral-sprig">
+      <g fill="none" stroke="#6E8B6B" stroke-width="2" stroke-linecap="round">
+        <path d="M0 160 C30 130 60 112 112 96"/>
+        <path d="M40 130 C50 104 58 82 56 52"/>
+        <path d="M72 116 C96 122 120 132 148 128"/>
+      </g>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(20 144) rotate(-80) scale(.9)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(30 138) rotate(10) scale(1)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(50 92) rotate(-150) scale(.9)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(54 76) rotate(-40) scale(.8)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(84 106) rotate(-30) scale(.9)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(96 120) rotate(30) scale(.9)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(124 130) rotate(-10) scale(.7)"/>
+      <use href="#fl-rose" color="#F2C9D3" transform="translate(64 108) scale(.85)"/>
+      <use href="#fl-rose" color="#F7EBD3" transform="translate(56 50) scale(.5)"/>
+      <use href="#fl-bloom" color="#E8BE4F" transform="translate(114 94) scale(.55)"/>
+      <use href="#fl-bloom" color="#F2C9D3" transform="translate(148 128) scale(.42)"/>
+      <g fill="#C9A227"><circle cx="30" cy="112" r="2.6"/><circle cx="24" cy="104" r="2.2"/><circle cx="100" cy="80" r="2.4"/></g>
+    </g>
+    <g id="floral-cluster">
+      <g fill="none" stroke="#6E8B6B" stroke-width="2.5" stroke-linecap="round">
+        <path d="M70 640 C60 540 110 470 95 380 C82 300 120 230 110 150 C104 100 130 50 160 10"/>
+        <path d="M95 380 C130 360 170 370 200 350"/>
+        <path d="M110 150 C140 140 170 150 192 130"/>
+        <path d="M100 470 C130 470 160 490 190 480"/>
+        <path d="M105 260 C80 250 50 255 30 240"/>
+      </g>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(72 600) rotate(-120) scale(1.4)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(80 560) rotate(-40) scale(1.5)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(95 520) rotate(-150) scale(1.3)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(105 480) rotate(-30) scale(1.4)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(100 430) rotate(-160) scale(1.5)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(92 350) rotate(-20) scale(1.3)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(95 330) rotate(-150) scale(1.4)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(110 235) rotate(-30) scale(1.3)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(108 195) rotate(-160) scale(1.2)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(115 115) rotate(-40) scale(1.1)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(118 92) rotate(-140) scale(1.1)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(138 50) rotate(-60) scale(1)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(150 30) rotate(-125) scale(.9)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(165 366) rotate(-20) scale(1)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(185 356) rotate(15) scale(.9)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(160 146) rotate(-25) scale(.9)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(155 482) rotate(15) scale(1)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(48 250) rotate(-170) scale(1)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(66 254) rotate(150) scale(.9)"/>
+
+      <!-- extra foliage for a fuller garland -->
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(70 420) rotate(-200) scale(1.6)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(110 420) rotate(10) scale(1.5)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(76 300) rotate(-190) scale(1.6)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(118 290) rotate(20) scale(1.5)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(120 300) rotate(-60) scale(1.3)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(100 215) rotate(-200) scale(1.2)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(130 215) rotate(30) scale(1.1)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(64 530) rotate(-210) scale(1.3)"/>
+      <use href="#fl-leaf" color="#A9C1A2" transform="translate(88 530) rotate(20) scale(1.2)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(196 350) rotate(60) scale(.8)"/>
+      <use href="#fl-leaf" color="#5E7D5A" transform="translate(188 480) rotate(70) scale(.8)"/>
+      <use href="#fl-leaf" color="#7F9C7A" transform="translate(66 620) rotate(-60) scale(1.3)"/>
+
+      <use href="#fl-rose" color="#F7EBD3" transform="translate(88 420) scale(1.35)"/>
+      <use href="#fl-rose" color="#F0CF7A" transform="translate(126 372) scale(.85)"/>
+      <use href="#fl-rose" color="#F7EBD3" transform="translate(130 160) scale(.7)"/>
+      <use href="#fl-bloom" color="#F2C9D3" transform="translate(60 340) scale(.55)"/>
+      <use href="#fl-bloom" color="#E8BE4F" transform="translate(104 580) scale(.6)"/>
+      <use href="#fl-rose" color="#F2C9D3" transform="translate(96 296) scale(1.5)"/>
+      <use href="#fl-rose" color="#E8AEBD" transform="translate(118 212) scale(1)"/>
+      <use href="#fl-rose" color="#F2C9D3" transform="translate(76 524) scale(.9)"/>
+      <use href="#fl-bloom" color="#E8BE4F" transform="translate(202 350) scale(.85)"/>
+      <use href="#fl-bloom" color="#F0CF7A" transform="translate(194 128) scale(.65)"/>
+      <use href="#fl-bloom" color="#E8BE4F" transform="translate(192 480) scale(.7)"/>
+      <use href="#fl-bloom" color="#F2C9D3" transform="translate(28 238) scale(.6)"/>
+
+      <g fill="#C9A227">
+        <circle cx="150" cy="72" r="3"/><circle cx="160" cy="62" r="3.4"/><circle cx="168" cy="74" r="2.6"/>
+        <circle cx="58" cy="470" r="3"/><circle cx="48" cy="460" r="2.6"/><circle cx="132" cy="566" r="3"/>
+        <circle cx="140" cy="556" r="2.4"/><circle cx="214" cy="372" r="2.4"/>
+      </g>
+    </g>
+  </defs>
+</svg>
+
+<a class="skip-link" href="#main">Skip to content</a>
+<div class="scroll-progress" aria-hidden="true"></div>
+
+<!-- 1. Navbar -->
+<header class="nav" id="nav">
+  <div class="container nav-inner">
+    <a class="lockup" href="#top" aria-label="Festrax home">
+      <img src="assets/festrax-mark.svg" alt="" width="36" height="36">
+      <span class="wordmark">Festra<span>x</span></span>
+    </a>
+
+    <nav class="nav-links" aria-label="Main">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">For halls</a>
+      <a href="#demo">Contact</a>
+    </nav>
+
+    <div class="nav-actions">
+      <button class="icon-btn theme-toggle" type="button" aria-label="Switch to dark theme">
+        <svg class="icon icon-moon"><use href="#i-moon"/></svg>
+        <svg class="icon icon-sun"><use href="#i-sun"/></svg>
+      </button>
+      <a class="nav-login" href="#">Login</a>
+      <a class="btn btn-primary btn-sm" href="#demo">Book a demo</a>
+      <button class="icon-btn menu-toggle" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobile-menu">
+        <svg class="icon"><use href="#i-menu"/></svg>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div class="mobile-menu" id="mobile-menu" hidden>
+  <div class="container mobile-menu-inner">
+    <nav aria-label="Mobile">
+      <a href="#features">Features</a>
+      <a href="#pricing">Pricing</a>
+      <a href="#how">For halls</a>
+      <a href="#demo">Contact</a>
+      <a href="#">Login</a>
+    </nav>
+    <a class="btn btn-primary btn-block" href="#demo">Book a free demo</a>
+  </div>
+</div>
+
+<main id="main">
+
+  <!-- 2. Hero -->
+  <section class="hero" id="top">
+    <!-- Floral garlands (decorative) -->
+    <svg class="floral floral-left" viewBox="0 0 240 640" aria-hidden="true"><use href="#floral-cluster"/></svg>
+    <svg class="floral floral-right" viewBox="0 0 240 640" aria-hidden="true"><use href="#floral-cluster"/></svg>
+    <svg class="fairy-lights" viewBox="0 0 1440 140" aria-hidden="true"><path d="M-20 6 Q340 120 720 14 Q1100 120 1460 6" fill="none" stroke="currentColor" stroke-width="1.4" opacity=".45"/><g class="bulb" style="--k:0"><circle cx="31.5" cy="26.2" r="8" class="glow"/><circle cx="31.5" cy="26.2" r="3.6"/></g><g class="bulb" style="--k:1"><circle cx="83.3" cy="39.1" r="8" class="glow"/><circle cx="83.3" cy="39.1" r="3.6"/></g><g class="bulb" style="--k:2"><circle cx="135.2" cy="49.8" r="8" class="glow"/><circle cx="135.2" cy="49.8" r="3.6"/></g><g class="bulb" style="--k:3"><circle cx="187.3" cy="58.2" r="8" class="glow"/><circle cx="187.3" cy="58.2" r="3.6"/></g><g class="bulb" style="--k:4"><circle cx="239.7" cy="64.4" r="8" class="glow"/><circle cx="239.7" cy="64.4" r="3.6"/></g><g class="bulb" style="--k:5"><circle cx="292.2" cy="68.3" r="8" class="glow"/><circle cx="292.2" cy="68.3" r="3.6"/></g><g class="bulb" style="--k:6"><circle cx="345.0" cy="70.0" r="8" class="glow"/><circle cx="345.0" cy="70.0" r="3.6"/></g><g class="bulb" style="--k:0"><circle cx="398.0" cy="69.4" r="8" class="glow"/><circle cx="398.0" cy="69.4" r="3.6"/></g><g class="bulb" style="--k:1"><circle cx="451.1" cy="66.7" r="8" class="glow"/><circle cx="451.1" cy="66.7" r="3.6"/></g><g class="bulb" style="--k:2"><circle cx="504.5" cy="61.6" r="8" class="glow"/><circle cx="504.5" cy="61.6" r="3.6"/></g><g class="bulb" style="--k:3"><circle cx="558.1" cy="54.3" r="8" class="glow"/><circle cx="558.1" cy="54.3" r="3.6"/></g><g class="bulb" style="--k:4"><circle cx="611.8" cy="44.8" r="8" class="glow"/><circle cx="611.8" cy="44.8" r="3.6"/></g><g class="bulb" style="--k:5"><circle cx="665.8" cy="33.0" r="8" class="glow"/><circle cx="665.8" cy="33.0" r="3.6"/></g><g class="bulb" style="--k:6"><circle cx="774.2" cy="33.0" r="8" class="glow"/><circle cx="774.2" cy="33.0" r="3.6"/></g><g class="bulb" style="--k:0"><circle cx="828.2" cy="44.8" r="8" class="glow"/><circle cx="828.2" cy="44.8" r="3.6"/></g><g class="bulb" style="--k:1"><circle cx="881.9" cy="54.3" r="8" class="glow"/><circle cx="881.9" cy="54.3" r="3.6"/></g><g class="bulb" style="--k:2"><circle cx="935.5" cy="61.6" r="8" class="glow"/><circle cx="935.5" cy="61.6" r="3.6"/></g><g class="bulb" style="--k:3"><circle cx="988.9" cy="66.7" r="8" class="glow"/><circle cx="988.9" cy="66.7" r="3.6"/></g><g class="bulb" style="--k:4"><circle cx="1042.0" cy="69.4" r="8" class="glow"/><circle cx="1042.0" cy="69.4" r="3.6"/></g><g class="bulb" style="--k:5"><circle cx="1095.0" cy="70.0" r="8" class="glow"/><circle cx="1095.0" cy="70.0" r="3.6"/></g><g class="bulb" style="--k:6"><circle cx="1147.8" cy="68.3" r="8" class="glow"/><circle cx="1147.8" cy="68.3" r="3.6"/></g><g class="bulb" style="--k:0"><circle cx="1200.3" cy="64.4" r="8" class="glow"/><circle cx="1200.3" cy="64.4" r="3.6"/></g><g class="bulb" style="--k:1"><circle cx="1252.7" cy="58.2" r="8" class="glow"/><circle cx="1252.7" cy="58.2" r="3.6"/></g><g class="bulb" style="--k:2"><circle cx="1304.8" cy="49.8" r="8" class="glow"/><circle cx="1304.8" cy="49.8" r="3.6"/></g><g class="bulb" style="--k:3"><circle cx="1356.7" cy="39.1" r="8" class="glow"/><circle cx="1356.7" cy="39.1" r="3.6"/></g><g class="bulb" style="--k:4"><circle cx="1408.5" cy="26.2" r="8" class="glow"/><circle cx="1408.5" cy="26.2" r="3.6"/></g></svg>
+
+    <div class="container hero-center">
+      <p class="eyebrow"><svg class="icon spark"><use href="#i-spark"/></svg> Smart marquee management</p>
+      <h1 class="hero-title"><span class="t-maroon">Book, manage &amp; <span class="script">celebrate</span></span><br>every event <span class="swash-word">effortlessly<svg class="swash" viewBox="0 0 400 24" preserveAspectRatio="none" aria-hidden="true"><path d="M6 17 C 90 5, 230 3, 394 12"/><path d="M60 21 C 150 13, 260 12, 340 17"/></svg></span></h1>
+      <p class="lead">Bookings, calendar, advances, catering and staff records for your marquee or wedding hall, all in one place.</p>
+      <div class="btn-row">
+        <a class="btn btn-primary" href="#demo">Book a free demo</a>
+        <a class="btn btn-secondary" href="#features">See features</a>
+      </div>
+
+      <div class="hero-stage">
+        <svg class="mandala" viewBox="-210 -210 420 420" aria-hidden="true"><use href="#mandala"/></svg>
+        <div class="halo" aria-hidden="true"><span></span><span></span><span></span></div>
+
+        <svg class="marquee-art" viewBox="0 0 400 400" role="img" aria-label="Illustration of a decorated wedding marquee">
+          <defs>
+            <clipPath id="roof-clip"><path d="M60 170 C120 152 160 102 200 60 C240 102 280 152 340 170 Z"/></clipPath>
+          </defs>
+          <!-- ground shadow -->
+          <ellipse cx="200" cy="334" rx="140" ry="13" fill="#2A1620" opacity=".08"/>
+          <!-- interior -->
+          <rect x="82" y="168" width="236" height="160" fill="#F3E6C0"/>
+          <rect x="82" y="318" width="236" height="10" fill="#E9D49A"/>
+          <!-- back stage arch -->
+          <path d="M150 318 V258 a50 50 0 0 1 100 0 V318 Z" fill="#F6E3EA"/>
+          <path d="M162 318 V262 a38 38 0 0 1 76 0 V318" fill="none" stroke="#C9A227" stroke-width="2"/>
+          <rect x="176" y="292" width="48" height="16" rx="6" fill="#7A1F3D"/>
+          <rect x="172" y="284" width="56" height="10" rx="5" fill="#9B3557"/>
+          <!-- tables -->
+          <g>
+            <path d="M104 304 h40 l4 18 h-48 z" fill="#FFFFFF"/>
+            <ellipse cx="124" cy="304" rx="22" ry="5" fill="#FFFFFF" stroke="#E7DCCF"/>
+            <circle cx="124" cy="297" r="5" fill="#C9A227"/>
+            <path d="M256 304 h40 l4 18 h-48 z" fill="#FFFFFF"/>
+            <ellipse cx="276" cy="304" rx="22" ry="5" fill="#FFFFFF" stroke="#E7DCCF"/>
+            <circle cx="276" cy="297" r="5" fill="#C9A227"/>
+          </g>
+          <!-- string lights -->
+          <path d="M90 195 Q200 235 310 195" fill="none" stroke="#4E1427" stroke-width="1.2" opacity=".5"/>
+          <g class="lights" fill="#C9A227">
+            <circle cx="112" cy="202" r="3.2"/><circle cx="134" cy="208" r="3.2"/><circle cx="156" cy="212" r="3.2"/>
+            <circle cx="178" cy="214" r="3.2"/><circle cx="200" cy="215" r="3.2"/><circle cx="222" cy="214" r="3.2"/>
+            <circle cx="244" cy="212" r="3.2"/><circle cx="266" cy="208" r="3.2"/><circle cx="288" cy="202" r="3.2"/>
+          </g>
+          <!-- poles -->
+          <rect x="78" y="168" width="7" height="162" rx="2" fill="#4E1427"/>
+          <rect x="315" y="168" width="7" height="162" rx="2" fill="#4E1427"/>
+          <!-- drapes -->
+          <path d="M84 170 H146 C130 212 116 236 112 252 C114 280 104 310 100 328 H84 Z" fill="#FFFFFF"/>
+          <path d="M100 176 C104 210 106 232 110 252 M96 260 C94 290 92 310 92 326" fill="none" stroke="#E7DCCF" stroke-width="2"/>
+          <path d="M316 170 H254 C270 212 284 236 288 252 C286 280 296 310 300 328 H316 Z" fill="#FFFFFF"/>
+          <path d="M300 176 C296 210 294 232 290 252 M304 260 C306 290 308 310 308 326" fill="none" stroke="#E7DCCF" stroke-width="2"/>
+          <circle cx="112" cy="252" r="5" fill="#C9A227"/>
+          <circle cx="288" cy="252" r="5" fill="#C9A227"/>
+          <!-- canopy -->
+          <path d="M60 170 C120 152 160 102 200 60 C240 102 280 152 340 170 Z" fill="#FFFFFF"/>
+          <g clip-path="url(#roof-clip)" fill="#7A1F3D">
+            <path d="M200 60 L84 172 L112 172 Z"/>
+            <path d="M200 60 L146 172 L170 172 Z"/>
+            <path d="M200 60 L230 172 L254 172 Z"/>
+            <path d="M200 60 L288 172 L316 172 Z"/>
+            <path d="M200 60 L200 172 L340 172 Z" fill="#2A1620" opacity=".07"/>
+          </g>
+          <!-- valance -->
+          <rect x="54" y="164" width="292" height="5" rx="2" fill="#C9A227"/>
+          <path d="M56 168 H344 V176 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 a12 12 0 0 1 -24 0 Z" fill="#7A1F3D"/>
+          <!-- finial + spark -->
+          <rect x="198.5" y="40" width="3" height="22" fill="#4E1427"/>
+          <circle cx="200" cy="40" r="5.5" fill="#C9A227"/>
+          <path class="twinkle" d="M300 62 Q302 78 318 80 Q302 82 300 98 Q298 82 282 80 Q298 78 300 62 Z" fill="#C9A227"/>
+        </svg>
+
+        <div class="float-chip chip-1" aria-hidden="true">
+          <span class="chip-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+          <span><strong>Booking confirmed</strong><small>Sat 14 Dec · Hall A · 400 guests</small></span>
+          <span class="pill pill-confirmed">Confirmed</span>
+        </div>
+        <div class="float-chip chip-2" aria-hidden="true">
+          <span class="chip-icon"><svg class="icon"><use href="#i-wallet"/></svg></span>
+          <span><strong>Advance received</strong><small>Rs 150,000 · Malik family</small></span>
+          <span class="pill pill-confirmed">Paid</span>
+        </div>
+        <div class="float-chip chip-3" aria-hidden="true">
+          <span class="chip-icon"><svg class="icon"><use href="#i-file"/></svg></span>
+          <span><strong>Balance due</strong><small>Rs 80,000 · by 10 Dec</small></span>
+          <span class="pill pill-tentative">Pending</span>
+        </div>
+      </div>
+
+      <ul class="perks">
+        <li><svg class="icon"><use href="#i-check"/></svg> Free setup and data import</li>
+        <li><svg class="icon"><use href="#i-check"/></svg> English and Urdu</li>
+        <li><svg class="icon"><use href="#i-check"/></svg> Works on any phone</li>
+        <li><svg class="icon"><use href="#i-check"/></svg> 14-day free trial</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 3. Feature ticker -->
+  <section class="trust" aria-label="What Festrax covers">
+    <div class="container trust-inner">
+      <ul class="trust-logos">
+        <li>Booking calendar</li>
+        <li>Advances and payments</li>
+        <li>Catering and menus</li>
+        <li>Staff and wages</li>
+        <li>Urdu receipts</li>
+        <li>Reports and cash book</li>
+        <li>Your hall website</li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 4. Problem → solution -->
+  <section class="section" id="why">
+    <div class="container">
+      <div class="s-head">
+        <svg class="ornament" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+        <p class="kicker">Why halls switch</p>
+        <h2>No more double bookings, <span class="t-maroon">lost diaries or missed advances</span></h2>
+        <p class="lead">Your diary, your manager's phone and a drawer of receipts can't keep up in shaadi season. Festrax keeps it all in one place.</p>
+      </div>
+
+      <div class="before-after">
+        <figure class="ba-side">
+          <div class="diary" aria-label="A paper booking diary with crossed-out entries">
+            <p class="diary-title">December · Hall A</p>
+            <ul class="diary-lines">
+              <li><span>14 Dec</span> Malik sahab, barat, 400 guests</li>
+              <li class="struck"><span>14 Dec</span> Ahmed family, walima??</li>
+              <li><span>18 Dec</span> Advance? Call Qureshi sahab</li>
+              <li class="struck"><span>20 Dec</span> Mehndi enquiry, number lost</li>
+              <li><span></span>&nbsp;</li>
+            </ul>
+            <span class="stamp">Double booked</span>
+          </div>
+          <figcaption><strong>Before:</strong> a diary, three phones and a lot of hope.</figcaption>
+        </figure>
+
+        <svg class="ba-arrow" viewBox="0 0 120 60" aria-hidden="true"><path d="M6 40 C 36 6, 78 6, 110 30" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="4 6" stroke-linecap="round"/><path d="M100 22 L111 31 L98 36" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+
+        <figure class="ba-side">
+          <div class="cal-card" aria-label="Festrax booking calendar for December">
+            <div class="cal-head">
+              <p class="console-title">December 2026 · Hall A</p>
+              <span class="live"><span class="live-dot"></span>Live</span>
+            </div>
+            <div class="cal-grid" aria-hidden="true">
+              <b>M</b><b>T</b><b>W</b><b>T</b><b>F</b><b>S</b><b>S</b>
+              <i></i><i>1</i><i>2</i><i>3</i><i class="c">4</i><i class="c">5</i><i class="c">6</i>
+              <i>7</i><i>8</i><i>9</i><i>10</i><i class="c">11</i><i class="c">12</i><i class="h">13</i>
+              <i>14</i><i>15</i><i>16</i><i>17</i><i class="c">18</i><i class="c">19</i><i class="c">20</i>
+              <i>21</i><i>22</i><i>23</i><i>24</i><i class="c">25</i><i class="c">26</i><i class="h">27</i>
+              <i>28</i><i>29</i><i>30</i><i class="h">31</i>
+            </div>
+            <ul class="cal-legend">
+              <li><span class="sw c"></span>Confirmed</li>
+              <li><span class="sw h"></span>Tentative</li>
+              <li><span class="sw"></span>Free</li>
+            </ul>
+          </div>
+          <figcaption><strong>With Festrax:</strong> one calendar your whole team shares, so a date can only be booked once.</figcaption>
+        </figure>
+      </div>
+    </div>
+  </section>
+
+  <!-- 5. Features -->
+  <section class="section section-blush" id="features">
+    <svg class="sprig sprig-tl" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+    <svg class="sprig sprig-br" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+    <div class="container">
+      <div class="s-head">
+        <svg class="ornament" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+        <p class="kicker">Features</p>
+        <h2>Everything your hall runs on, <span class="script">in one place</span></h2>
+        <p class="lead">Bookings, payments, menus, staff and records, all connected, so nothing falls between the diary and the phone.</p>
+      </div>
+
+      <div class="team">
+        <ul class="team-col team-left">
+          <li class="member">
+            <span class="badge"><svg class="icon"><use href="#i-calendar"/></svg></span>
+            <div><h3>Booking calendar</h3><p>See every hall and every date at a glance. Hold, confirm or cancel a booking in two taps.</p><p class="note">Hall-wise · holds · no double bookings</p></div>
+          </li>
+          <li class="member">
+            <span class="badge"><svg class="icon"><use href="#i-wallet"/></svg></span>
+            <div><h3>Advances and payments</h3><p>Advances, instalments and balances for every booking, with due-date reminders.</p><p class="note">Cash · bank transfer · JazzCash · Easypaisa</p></div>
+          </li>
+          <li class="member">
+            <span class="badge"><svg class="icon"><use href="#i-utensils"/></svg></span>
+            <div><h3>Catering and menus</h3><p>Build menu packages, set per-head prices and send final guest counts to the kitchen.</p><p class="note">Silver, Gold, Royal or your own</p></div>
+          </li>
+        </ul>
+
+        <div class="team-hub" aria-hidden="true">
+          <div class="halo"><span></span><span></span><span></span></div>
+          <img src="assets/festrax-mark.svg" alt="" width="120" height="120">
+          <svg class="hub-ring" viewBox="0 0 300 300"><circle cx="150" cy="150" r="146" fill="none" stroke="currentColor" stroke-width="1.5" stroke-dasharray="2 8" stroke-linecap="round"/></svg>
+        </div>
+
+        <ul class="team-col team-right">
+          <li class="member">
+            <span class="badge"><svg class="icon"><use href="#i-users"/></svg></span>
+            <div><h3>Staff management</h3><p>Roster waiters, cooks and decorators for each event, and keep track of attendance and wages.</p><p class="note">Shifts · attendance · wages</p></div>
+          </li>
+          <li class="member">
+            <span class="badge"><svg class="icon"><use href="#i-file"/></svg></span>
+            <div><h3>Invoices and receipts</h3><p>Print or WhatsApp branded invoices and receipts, in English or Urdu.</p><p class="note">Your logo, your terms</p></div>
+          </li>
+          <li class="member">
+            <span class="badge"><svg class="icon"><use href="#i-chart"/></svg></span>
+            <div><h3>Reports and records</h3><p>Daily cash book, monthly income, pending balances and your best-selling packages.</p><p class="note">Export to Excel or PDF</p></div>
+          </li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- Payments -->
+  <section class="section" id="payments">
+    <div class="container split">
+      <div>
+        <svg class="ornament ornament-left" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+        <p class="kicker">Payments</p>
+        <h2>Know who has paid, <span class="t-maroon">and who hasn't</span></h2>
+        <p class="lead">Record every advance, instalment and refund against its booking. Festrax works out the balance, reminds you before the due date and prints the receipt.</p>
+        <ul class="check-list">
+          <li><span class="badge badge-sm"><svg class="icon"><use href="#i-wallet"/></svg></span><div><h3>Advances and instalments</h3><p>Any number of payments per booking, by cash, bank or mobile wallet.</p></div></li>
+          <li><span class="badge badge-sm"><svg class="icon"><use href="#i-bell"/></svg></span><div><h3>Due-date reminders</h3><p>See what's due this week, and send the family a polite WhatsApp reminder.</p></div></li>
+          <li><span class="badge badge-sm"><svg class="icon"><use href="#i-file"/></svg></span><div><h3>Receipts in English and Urdu</h3><p>Every payment gets a numbered receipt with your hall's name and logo.</p></div></li>
+        </ul>
+      </div>
+
+      <div class="rules-wrap">
+        <svg class="sprig sprig-card" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+        <div class="frame ledger" aria-label="Example payment record for a booking">
+          <div class="ledger-head">
+            <div>
+              <p class="console-title">Malik family · Barat</p>
+              <p class="console-sub">Sat 14 Dec · Hall A · 400 guests · Gold package</p>
+            </div>
+            <span class="pill pill-confirmed">Confirmed</span>
+          </div>
+          <div class="ledger-sum">
+            <div class="sum"><p class="sum-label">Total</p><p class="sum-value" data-count="1120000">Rs 1,120,000</p></div>
+            <div class="sum"><p class="sum-label">Paid</p><p class="sum-value" data-count="650000">Rs 650,000</p></div>
+            <div class="sum"><p class="sum-label">Balance</p><p class="sum-value t-maroon" data-count="470000">Rs 470,000</p></div>
+          </div>
+          <div class="progress" role="img" aria-label="58% paid"><span style="--w:58%"></span></div>
+          <p class="progress-label">58% paid</p>
+          <ul class="pay-list">
+            <li>
+              <span class="pay-date">02 Nov</span>
+              <span class="pay-desc"><strong>Advance</strong>Cash · Receipt #1042</span>
+              <span class="pay-amt">Rs 150,000</span>
+              <span class="pill pill-confirmed">Paid</span>
+            </li>
+            <li>
+              <span class="pay-date">20 Nov</span>
+              <span class="pay-desc"><strong>Instalment</strong>Bank transfer · Receipt #1078</span>
+              <span class="pay-amt">Rs 500,000</span>
+              <span class="pill pill-confirmed">Paid</span>
+            </li>
+            <li>
+              <span class="pay-date">10 Dec</span>
+              <span class="pay-desc"><strong>Final balance</strong>Reminder set for 7 Dec</span>
+              <span class="pay-amt">Rs 470,000</span>
+              <span class="pill pill-tentative">Pending</span>
+            </li>
+          </ul>
+          <div class="ledger-actions">
+            <span class="btn btn-secondary btn-sm">Send receipt</span>
+            <span class="btn btn-primary btn-sm">Record payment</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 6. How it works: mehrab arches -->
+  <section class="section section-blush" id="how">
+    <div class="container">
+      <div class="s-head">
+        <svg class="ornament" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+        <p class="kicker">How it works</p>
+        <h2>Up and running <span class="script">in one afternoon</span></h2>
+        <p class="lead">No new hardware and no training course. If your manager can use WhatsApp, they can use Festrax.</p>
+      </div>
+      <div class="arches">
+        <svg class="arches-path" viewBox="0 0 1000 80" preserveAspectRatio="none" aria-hidden="true"><path d="M60 60 C 250 0, 350 0, 500 40 S 750 80, 940 20" fill="none" stroke="currentColor" stroke-width="2" stroke-dasharray="3 9" stroke-linecap="round"/></svg>
+        <ol class="arch-list">
+          <li class="arch">
+            <span class="arch-num">1</span>
+            <span class="arch-icon"><svg class="icon"><use href="#i-building"/></svg></span>
+            <h3>Add your halls and packages</h3>
+            <p>Enter halls, capacities, menus and prices, or send us your rate card and we'll set it up.</p>
+          </li>
+          <li class="arch">
+            <span class="arch-num">2</span>
+            <span class="arch-icon"><svg class="icon"><use href="#i-calendar"/></svg></span>
+            <h3>Take bookings and advances</h3>
+            <p>Add a booking in under a minute, take the advance and hand over a printed or WhatsApp receipt.</p>
+          </li>
+          <li class="arch">
+            <span class="arch-num">3</span>
+            <span class="arch-icon"><svg class="icon"><use href="#i-chart"/></svg></span>
+            <h3>Track payments and events</h3>
+            <p>Follow balances, menus and staff for every event, and see your month's income at a glance.</p>
+          </li>
+        </ol>
+      </div>
+    </div>
+  </section>
+
+  <!-- 7. Records showcase (maroon-deep, scalloped valance edge) -->
+  <section class="section section-dark showcase">
+    <svg class="sprig sprig-dark sprig-tr" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+    <div class="container split split-records">
+      <div class="frame records" aria-label="Example list of booking records">
+        <div class="rec-toolbar">
+          <span class="rec-search"><svg class="icon"><use href="#i-search"/></svg>Search name, phone or date</span>
+          <span class="chip">December</span>
+          <span class="chip hide-sm">All halls</span>
+          <span class="rec-export hide-sm"><svg class="icon"><use href="#i-download"/></svg>Export</span>
+        </div>
+        <table class="rec-table">
+          <thead>
+            <tr><th>Date</th><th>Customer</th><th class="hide-sm">Event</th><th class="hide-sm num">Guests</th><th class="num">Balance</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>05 Dec</td><td>Butt family</td><td class="hide-sm">Mehndi</td><td class="hide-sm num">300</td><td class="num">Rs 0</td><td><span class="pill pill-confirmed">Paid</span></td></tr>
+            <tr><td>06 Dec</td><td>Rana family</td><td class="hide-sm">Walima</td><td class="hide-sm num">550</td><td class="num">Rs 120,000</td><td><span class="pill pill-confirmed">Confirmed</span></td></tr>
+            <tr><td>11 Dec</td><td>Qureshi family</td><td class="hide-sm">Barat</td><td class="hide-sm num">450</td><td class="num">Rs 260,000</td><td><span class="pill pill-confirmed">Confirmed</span></td></tr>
+            <tr><td>13 Dec</td><td>Hassan family</td><td class="hide-sm">Nikah</td><td class="hide-sm num">200</td><td class="num">Rs 80,000</td><td><span class="pill pill-tentative">Tentative</span></td></tr>
+            <tr><td>14 Dec</td><td>Malik family</td><td class="hide-sm">Barat</td><td class="hide-sm num">400</td><td class="num">Rs 470,000</td><td><span class="pill pill-confirmed">Confirmed</span></td></tr>
+            <tr><td>17 Dec</td><td>Sheikh family</td><td class="hide-sm">Dholki</td><td class="hide-sm num">150</td><td class="num">Rs 45,000</td><td><span class="pill pill-cancelled">Cancelled</span></td></tr>
+          </tbody>
+        </table>
+        <div class="rec-foot">
+          <span>December: 14 bookings</span>
+          <span>Pending balances <strong data-count="975000">Rs 975,000</strong></span>
+        </div>
+      </div>
+
+      <div class="showcase-copy">
+        <svg class="ornament ornament-left" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+        <p class="kicker">Records</p>
+        <h2>Every booking and every rupee, on record</h2>
+        <p class="lead">Customer details, event dates, menus, guest counts, payments and notes, saved together and easy to find for years.</p>
+        <ul class="highlights">
+          <li><svg class="icon"><use href="#i-search"/></svg><div><h3>Find any booking in seconds</h3><p>Search by name, phone number, date or hall, even from last season.</p></div></li>
+          <li><svg class="icon"><use href="#i-wallet"/></svg><div><h3>Daily cash book</h3><p>Every advance, instalment and expense, totalled each evening.</p></div></li>
+          <li><svg class="icon"><use href="#i-download"/></svg><div><h3>Export for your accountant</h3><p>Download bookings and payments as Excel or PDF at month end.</p></div></li>
+        </ul>
+      </div>
+    </div>
+    <div class="scallop" aria-hidden="true"></div>
+  </section>
+
+  <!-- Hall website + custom domain -->
+  <section class="section section-blush" id="website">
+    <svg class="sprig sprig-tl" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+    <div class="container split split-site">
+      <div class="site-copy">
+        <svg class="ornament ornament-left" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+        <p class="kicker">Your hall website</p>
+        <h2>Your hall's own website, <span class="script">on your own domain</span></h2>
+        <p class="lead">Launch a beautiful website for your marquee in minutes. Connect your domain, show live availability and receive enquiries straight into Festrax.</p>
+        <ul class="check-list">
+          <li><span class="badge badge-sm"><svg class="icon"><use href="#i-globe"/></svg></span><div><h3>Connect your own domain</h3><p>Use www.yourhall.pk, or start free on yourhall.festrax.pk. Secure HTTPS included.</p></div></li>
+          <li><span class="badge badge-sm"><svg class="icon"><use href="#i-calendar"/></svg></span><div><h3>Live availability</h3><p>Families see free dates straight from your Festrax calendar, so nobody asks for a booked day.</p></div></li>
+          <li><span class="badge badge-sm"><svg class="icon"><use href="#i-message"/></svg></span><div><h3>Enquiries land in Festrax</h3><p>Every website enquiry arrives as a new booking lead with name, date and guest count.</p></div></li>
+          <li><span class="badge badge-sm"><svg class="icon"><use href="#i-building"/></svg></span><div><h3>Halls, menus and gallery</h3><p>Ready-made pages for your halls, packages and photos, in English and Urdu.</p></div></li>
+        </ul>
+        <ol class="site-steps">
+          <li><span>1</span>Pick a design</li>
+          <li><span>2</span>Connect your domain</li>
+          <li><span>3</span>Go live</li>
+        </ol>
+      </div>
+
+      <div class="site-stage">
+        <div class="browser" aria-label="Example hall website built with Festrax">
+          <div class="browser-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="url"><svg class="icon"><use href="#i-lock"/></svg>www.yourhall.pk</span>
+          </div>
+          <div class="site">
+            <div class="site-nav">
+              <span class="site-logo">Your Marquee</span>
+              <span class="site-links"><i>Halls</i><i>Menus</i><i>Gallery</i><i>Contact</i></span>
+            </div>
+            <div class="site-hero">
+              <p class="site-hero-kicker">Weddings · Mehndi · Walima</p>
+              <p class="site-hero-title">Celebrate at <span>our</span> beautiful marquee</p>
+              <span class="site-btn">Check availability</span>
+            </div>
+            <div class="site-avail">
+              <p class="site-avail-title">Choose your date</p>
+              <ul>
+                <li><b>Sat 14 Dec</b><span class="pill pill-cancelled">Booked</span></li>
+                <li><b>Sun 15 Dec</b><span class="pill pill-confirmed">Available</span></li>
+                <li><b>Fri 20 Dec</b><span class="pill pill-tentative">Few slots</span></li>
+              </ul>
+              <span class="site-btn site-btn-dark">Send enquiry</span>
+            </div>
+            <div class="site-gallery" aria-hidden="true">
+              <span class="g1"><svg viewBox="0 0 160 160"><use href="#floral-sprig"/></svg></span>
+              <span class="g2"><img src="assets/festrax-mark.svg" alt=""></span>
+              <span class="g3"><svg viewBox="-210 -210 420 420"><use href="#mandala"/></svg></span>
+            </div>
+          </div>
+        </div>
+
+        <div class="float-chip site-chip-1" aria-hidden="true">
+          <span class="chip-icon chip-ok"><svg class="icon"><use href="#i-check"/></svg></span>
+          <span><strong>Domain connected</strong><small>yourhall.pk · HTTPS secure</small></span>
+        </div>
+        <div class="float-chip site-chip-2" aria-hidden="true">
+          <span class="chip-icon"><svg class="icon"><use href="#i-bell"/></svg></span>
+          <span><strong>New website enquiry</strong><small>Rana family · Sun 15 Dec · 350 guests</small></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+<!-- 8. Pricing: one plan -->
+  <section class="section" id="pricing">
+    <div class="container">
+      <div class="s-head">
+        <svg class="ornament" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+        <p class="kicker">Pricing</p>
+        <h2>One simple plan, <span class="script">everything included</span></h2>
+        <p class="lead">No tiers and no hidden charges. Every feature, for every hall you run at your venue.</p>
+      </div>
+
+      <div class="price-stage">
+        <div class="price-halo" aria-hidden="true"></div>
+        <svg class="sprig price-sprig-l" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+        <svg class="sprig price-sprig-r" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+
+        <article class="price-card">
+          <div class="price-top">
+            <img src="assets/festrax-mark.svg" alt="" width="56" height="56">
+            <p class="price-plan">The complete plan</p>
+            <p class="price-big"><span class="price-rs">Rs</span> <span data-count="6999" data-prefix="">6,999</span></p>
+            <p class="price-per">per venue, per month</p>
+            <span class="pill pill-gold">14-day free trial</span>
+          </div>
+
+          <div class="price-divider" aria-hidden="true"><svg viewBox="0 0 160 20"><use href="#ornament"/></svg></div>
+
+          <ul class="price-features">
+            <li><svg class="icon"><use href="#i-check"/></svg> Unlimited bookings and halls</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Shared booking calendar</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Advances, instalments and balances</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Receipts in English and Urdu</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Catering and menu packages</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Staff, shifts and wages</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Reports and daily cash book</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Staff logins and permissions</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> WhatsApp booking assistant</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Priority WhatsApp support</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Your own hall website</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Custom domain and HTTPS</li>
+          </ul>
+
+          <a class="btn btn-gold btn-lg" href="#demo">Start your free trial</a>
+          <p class="price-alt">or <a href="#demo">book a free demo</a> first</p>
+
+          <ul class="assurances">
+            <li><svg class="icon"><use href="#i-shield"/></svg> No setup fee</li>
+            <li><svg class="icon"><use href="#i-download"/></svg> Free data import</li>
+            <li><svg class="icon"><use href="#i-check"/></svg> Cancel anytime</li>
+          </ul>
+        </article>
+      </div>
+      <p class="caption center pricing-note">Prices exclude tax. Pay yearly and get two months free.</p>
+    </div>
+  </section>
+
+<!-- 10. FAQ -->
+  <section class="section section-blush" id="faq">
+    <div class="container">
+      <div class="s-head">
+        <svg class="ornament" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+        <p class="kicker">Good to know</p>
+        <h2>Questions <span class="t-maroon">owners ask us</span></h2>
+      </div>
+      <div class="faq">
+        <details>
+          <summary>Can I bring in my old bookings from a diary or Excel?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. Send us your Excel sheet or photos of your diary pages and our team will enter your upcoming bookings and advances for you during setup.</p>
+        </details>
+        <details>
+          <summary>Does it handle advances and instalments?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. Record as many payments as you like against each booking, by cash, bank transfer, JazzCash or Easypaisa. Festrax keeps the balance up to date and shows what's due each week.</p>
+        </details>
+        <details>
+          <summary>Can invoices and receipts be in Urdu?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. Every invoice and receipt can be printed or sent on WhatsApp in English or Urdu, with your hall's name, logo and terms.</p>
+        </details>
+        <details>
+          <summary>Can my manager and staff have their own logins?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. Give each person their own login and choose what they can see. For example, a manager can take bookings without seeing your monthly income.</p>
+        </details>
+        <details>
+          <summary>What is the WhatsApp booking assistant?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Included in your plan, and optional. It replies to enquiries on your WhatsApp number with availability and package prices, and passes serious enquiries to you. You can switch it off at any time.</p>
+        </details>
+        <details>
+          <summary>Can I connect my own domain to my hall website?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Yes. If you already own a domain like yourhall.pk, point it to Festrax with a simple DNS setting and we will guide you through it on WhatsApp. If you don't have one yet, your website goes live straight away on a free yourhall.festrax.pk address, and secure HTTPS is included either way.</p>
+        </details>
+        <details>
+          <summary>Is my data safe?<svg class="icon"><use href="#i-chevron"/></svg></summary>
+          <p>Your data is encrypted, backed up daily and never shared with other venues. You can export everything at any time, and it's deleted if you leave.</p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- 11. Final CTA: invitation card -->
+  <section class="section section-maroon cta" id="demo">
+    <div class="container">
+      <div class="invite">
+        <svg class="sprig invite-tl" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+        <svg class="sprig invite-br" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+        <div class="invite-inner">
+          <svg class="ornament" viewBox="0 0 160 20" aria-hidden="true"><use href="#ornament"/></svg>
+          <p class="kicker">You're invited</p>
+          <h2>Ready to run your hall <span class="script">the smart way?</span></h2>
+          <p class="lead">Book a free 30-minute demo. We'll set up your halls and packages live on the call, so you can take your next booking in Festrax.</p>
+          <p class="urdu" lang="ur" dir="rtl">شادی ہال بکنگ اب آسان</p>
+
+          <form class="demo-form" id="demo-form" novalidate>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-name">Your name</label>
+                <input id="f-name" name="name" type="text" autocomplete="name" required>
+              </div>
+              <div class="field">
+                <label for="f-hall">Hall or marquee name</label>
+                <input id="f-hall" name="hall" type="text" autocomplete="organization" required>
+              </div>
+            </div>
+            <div class="field-row">
+              <div class="field">
+                <label for="f-city">City</label>
+                <select id="f-city" name="city" required>
+                  <option value="" selected disabled>Choose a city</option>
+                  <option>Lahore</option>
+                  <option>Karachi</option>
+                  <option>Islamabad</option>
+                  <option>Rawalpindi</option>
+                  <option>Faisalabad</option>
+                  <option>Multan</option>
+                  <option>Peshawar</option>
+                  <option>Other</option>
+                </select>
+              </div>
+              <div class="field">
+                <label for="f-phone">WhatsApp number</label>
+                <input id="f-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="03XX XXXXXXX" required>
+              </div>
+            </div>
+            <p class="form-error" id="form-error" role="alert" hidden>Please fill in all four fields so we can reach you.</p>
+            <button class="btn btn-primary btn-block" type="submit">Book a free demo</button>
+            <p class="caption">We'll WhatsApp you within one working day. No spam, ever.</p>
+          </form>
+          <div class="form-success" id="form-success" role="status" hidden></div>
+        </div>
+      </div>
+    </div>
+    <div class="scallop scallop-maroon" aria-hidden="true"></div>
+  </section>
+
+</main>
+
+<!-- 12. Footer -->
+<footer class="footer">
+  <svg class="sprig sprig-dark footer-sprig" viewBox="0 0 160 160" aria-hidden="true"><use href="#floral-sprig"/></svg>
+  <div class="container footer-grid">
+    <div class="footer-brand">
+      <a class="lockup" href="#top" aria-label="Festrax home">
+        <img src="assets/festrax-mark.svg" alt="" width="36" height="36">
+        <span class="wordmark wordmark-reversed">Festra<span>x</span></span>
+      </a>
+      <p>Smart Marquee Management. Bookings, payments and records for marquees, wedding halls and event venues.</p>
+      <p class="footer-script">Every event, perfectly managed</p>
+    </div>
+    <div>
+      <h3>Product</h3>
+      <ul>
+        <li><a href="#features">Features</a></li>
+        <li><a href="#how">How it works</a></li>
+        <li><a href="#website">Hall website</a></li>
+        <li><a href="#pricing">Pricing</a></li>
+        <li><a href="#faq">FAQ</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Company</h3>
+      <ul>
+        <li><a href="#">About Seltrax</a></li>
+        <li><a href="#">Privacy</a></li>
+        <li><a href="#">Terms</a></li>
+      </ul>
+    </div>
+    <div>
+      <h3>Contact</h3>
+      <!-- PLACEHOLDER: replace with real contact details -->
+      <ul class="contact-list">
+        <li><svg class="icon"><use href="#i-message"/></svg><a href="https://wa.me/923001234567">WhatsApp +92 300 1234567</a></li>
+        <li><svg class="icon"><use href="#i-mail"/></svg><a href="mailto:hello@festrax.pk">hello@festrax.pk</a></li>
+        <li><svg class="icon"><use href="#i-pin"/></svg><span>Lahore, Pakistan</span></li>
+      </ul>
+    </div>
+  </div>
+  <div class="container footer-bottom">
+    <p>Festrax by Seltrax © 2026</p>
+    <ul class="social">
+      <li><a href="#">Instagram</a></li>
+      <li><a href="#">Facebook</a></li>
+      <li><a href="#">LinkedIn</a></li>
+    </ul>
+  </div>
+</footer>
+
+<script src="js/main.js"></script>
+</body>
+</html>
