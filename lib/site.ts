@@ -4,7 +4,7 @@
  */
 
 /** Set NEXT_PUBLIC_SITE_URL to the live domain (no trailing slash). */
-export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL ?? "https://festrax.pk").replace(/\/$/, "");
+export const SITE_URL = (process.env.NEXT_PUBLIC_SITE_URL || "https://www.festrax.com").replace(/\/$/, "");
 
 export const SITE = {
   name: "Festrax",

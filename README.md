@@ -49,7 +49,7 @@ All SEO output reads from `lib/site.ts` (name, description, keywords, price, fea
 | `/opengraph-image`, `/twitter-image` | `app/opengraph-image.tsx` | 1200×630 share image |
 | JSON-LD in the page | `components/JsonLd.tsx` | Organization, WebSite, SoftwareApplication (with the Rs 6,999 offer) and FAQPage |
 
-Set `NEXT_PUBLIC_SITE_URL` to the live domain (see `.env.example`). It defaults to `https://festrax.pk`.
+Set `NEXT_PUBLIC_SITE_URL` to the live domain (see `.env.example`). It defaults to `https://www.festrax.com`. It must match the domain the site is served from after redirects (festrax.com redirects to www), otherwise share images fail to load in WhatsApp, Facebook and LinkedIn.
 After launch, submit `/sitemap.xml` in Google Search Console.
 
 ## Before launch
