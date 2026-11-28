@@ -36,6 +36,22 @@ public/
 legacy/            the original static HTML/CSS/JS version, kept for reference
 ```
 
+## SEO
+
+All SEO output reads from `lib/site.ts` (name, description, keywords, price, features, FAQ).
+
+| URL | Source | What it is |
+| --- | --- | --- |
+| `/robots.txt` | `app/robots.ts` | Allows all crawlers, points to the sitemap |
+| `/sitemap.xml` | `app/sitemap.ts` | Home page and llms.txt |
+| `/llms.txt` | `app/llms.txt/route.ts` | Plain-text summary for AI assistants (llmstxt.org) |
+| `/manifest.webmanifest` | `app/manifest.ts` | Web app manifest |
+| `/opengraph-image`, `/twitter-image` | `app/opengraph-image.tsx` | 1200×630 share image |
+| JSON-LD in the page | `components/JsonLd.tsx` | Organization, WebSite, SoftwareApplication (with the Rs 6,999 offer) and FAQPage |
+
+Set `NEXT_PUBLIC_SITE_URL` to the live domain (see `.env.example`). It defaults to `https://festrax.pk`.
+After launch, submit `/sitemap.xml` in Google Search Console.
+
 ## Before launch
 
 - `components/DemoForm.tsx` does not send leads anywhere yet. Add an API route or

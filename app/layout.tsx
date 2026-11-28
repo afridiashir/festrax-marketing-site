@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Great_Vibes, Inter, Noto_Nastaliq_Urdu, Poppins } from "next/font/google";
+import { SITE, SITE_URL } from "@/lib/site";
 import "./globals.css";
 
 const poppins = Poppins({
@@ -18,18 +19,39 @@ const urdu = Noto_Nastaliq_Urdu({
 const script = Great_Vibes({ subsets: ["latin"], weight: "400", variable: "--font-great-vibes", display: "swap" });
 
 export const metadata: Metadata = {
-  title: "Festrax · Marquee and wedding hall management",
-  description:
-    "Festrax is the management system for marquees and wedding halls: bookings, calendar, advances and payments, catering, staff, invoices and records, all in one place.",
+  metadataBase: new URL(SITE_URL),
+  title: SITE.title,
+  description: SITE.description,
+  applicationName: SITE.name,
+  keywords: [...SITE.keywords],
+  authors: [{ name: SITE.parent }],
+  creator: SITE.parent,
+  publisher: SITE.parent,
+  category: "Business software",
+  alternates: { canonical: "/" },
   openGraph: {
-    title: "Festrax · Smart Marquee Management",
-    description: "Bookings, payments and records for your marquee or wedding hall, all in one place.",
     type: "website",
+    url: "/",
+    siteName: SITE.name,
+    locale: SITE.locale,
+    title: `${SITE.name} · ${SITE.tagline}`,
+    description: SITE.shortDescription,
   },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} · ${SITE.tagline}`,
+    description: SITE.shortDescription,
+  },
+  robots: {
+    index: true,
+    follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large", "max-snippet": -1, "max-video-preview": -1 },
+  },
+  formatDetection: { telephone: false, email: false, address: false },
 };
 
 export const viewport: Viewport = {
-  themeColor: "#7A1F3D",
+  themeColor: SITE.themeColor,
 };
 
 /** Applies the saved theme before first paint to avoid a flash. */
@@ -44,6 +66,7 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
+        <link rel="alternate" type="text/plain" title="llms.txt" href="/llms.txt" />
       </head>
       <body>{children}</body>
     </html>

@@ -11,12 +11,14 @@ import Payments from "@/components/Payments";
 import Pricing from "@/components/Pricing";
 import Records from "@/components/Records";
 import SiteEffects from "@/components/SiteEffects";
+import JsonLd from "@/components/JsonLd";
 import Sprite from "@/components/Sprite";
 import WhySwitch from "@/components/WhySwitch";
 
 export default function Home() {
   return (
     <>
+      <JsonLd />
       <Sprite />
       <a className="skip-link" href="#main">
         Skip to content
